@@ -150,7 +150,7 @@ $conn->close();
                     <span class="icon-bar"></span>
                     <span class="icon-bar"></span>
                 </button>
-                <a class="navbar-brand" href="#"><img src="../../assets/img/logo.png" width="105px" alt="Logo"></a>
+                <a class="navbar-brand" href="#"><img src="../../assets/img/logo.png" width="50px" alt="Logo"></a>
             </div>
             <div class="collapse navbar-collapse" id="myNavbar">
                 <ul class="nav navbar-nav">
@@ -221,7 +221,17 @@ $conn->close();
                     <li class="sidebar-header">
                         Bolt
                     </li>
-                    <li><a href="#section3">Gender</a></li>
+                    <li class="sidebar-item">
+                        <a class="sidebar-ling" href="../shop/gateway">
+                            <i class="bi bi-shield-lock"></i>
+                            <span><?php echo $translations["updatepage"]; ?></span>
+                            <?php if ($is_new_version_available): ?>
+                                <span class="sidebar-badge badge">
+                                    <i class="bi bi-exclamation-circle"></i>
+                                </span>
+                            <?php endif; ?>
+                        </a>
+                    </li>
                     <li><a href="#section3">Geo</a></li>
                     <li class="sidebar-header"><?php echo $translations["other-header"]; ?></li>
                     <?php
@@ -271,6 +281,7 @@ $conn->close();
                     <button type="button" class="btn btn-primary" data-toggle="modal" data-target="#logoutModal">
                         <?php echo $translations["logout"]; ?>
                     </button>
+                    <h5 id="clock" style="display: inline-block; margin-bottom: 0;"></h5>
                 </div>
                 <?php
                 if ($stmt->num_rows > 0) {
@@ -279,8 +290,8 @@ $conn->close();
 
                     if ($is_boss == 1 && $is_new_version_available) {
                         ?>
-                        <div class="row justify-content-center">
-                            <div class="col-sm-5">
+                        <div class="row">
+                            <div class="col-sm-12">
                                 <div class="alert alert-danger">
                                     <?php echo $translations["newupdate-text"]; ?>
                                 </div>
@@ -290,6 +301,19 @@ $conn->close();
                     }
                 }
                 ?>
+                <div class="row">
+                    <div class="col-sm-12">
+                        <?php
+                        if (!isset($_SERVER['HTTPS']) || $_SERVER['HTTPS'] !== 'on') {
+                            echo '<div id="notHttpsAlert" class="alert alert-warning shadow-sm" role="alert">';
+                            echo '<i class="bi bi-exclamation-triangle"></i> ' . $translations['notusehttps'];
+                            echo '</div>';
+                        }
+                        ?>
+
+                    </div>
+                </div>
+
                 <div class="row">
                     <div class="col-sm-3">
                         <div class="card">
@@ -347,7 +371,7 @@ $conn->close();
         <div class="modal-dialog" role="document">
             <div class="modal-content">
                 <div class="modal-body">
-                    <p class="lead"><?php echo $translations["exit-modal"]; ?></p>
+                    <p><?php echo $translations["exit-modal"]; ?></p>
                 </div>
                 <div class="modal-footer">
                     <a type="button" class="btn btn-secondary"
@@ -400,7 +424,10 @@ $conn->close();
             chart.render();
         });
     </script>
-    <script src="https://maxcdn.bootstrapcdn.com/bootstrap/3.4.1/js/bootstrap.min.js"></script>
+    <script src="../../assets/js/date-time.js"></script>
+    <script src="https://maxcdn.bootstrapcdn.com/bootstrap/3.3.7/js/bootstrap.min.js"
+        integrity="sha384-Tc5IQib027qvyjSMfHjOMaLkfuWVxZxUPnCJA7l2mCWNIpG9mGCD8wGNIcPD7Txa"
+        crossorigin="anonymous"></script>
 </body>
 
 </html>
