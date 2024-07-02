@@ -87,6 +87,19 @@ if ($result->num_rows > 0) {
 $sql = "SELECT * FROM `shop_gateway`";
 $result = $conn->query($sql);
 
+if (isset($_POST['delete_id'])) {
+    $delete_id = $_POST['delete_id'];
+
+    $sql = "DELETE FROM shop_gateway WHERE id = ?";
+    $stmt = $conn->prepare($sql);
+    $stmt->bind_param("i", $delete_id);
+    if ($stmt->execute()) {
+        header("Refresh:0");   
+    }
+
+    $stmt->close();
+}
+
 
 $conn->close();
 ?>
@@ -302,6 +315,14 @@ $conn->close();
                                                                     <i class="bi bi-pencil-square"></i>
                                                                     <?php echo $translations["editbtn"]; ?>
                                                                 </a>
+                                                                <form class="delete-form" method="POST">
+                                                                    <input type="hidden" name="delete_id"
+                                                                        value="<?php echo $row["id"]; ?>">
+                                                                    <button type="submit" class="btn btn-danger mt-1">
+                                                                        <i class="bi bi-trash"></i>
+                                                                        <?php echo $translations["delete"];?>
+                                                                    </button>
+                                                                </form>
                                                             </div>
                                                         </div>
                                                     </div>
@@ -342,7 +363,7 @@ $conn->close();
                                     </div>
                                     <div class="card-body">
                                         <div class="form-group">
-                                            <label for="typeSelect"><?php echo $translations["type"];?></label>
+                                            <label for="typeSelect"><?php echo $translations["type"]; ?></label>
                                             <select class="form-control" id="typeSelect" name="type" required="">
                                                 <?php if (!in_array('paypal', $existing_types)): ?>
                                                     <option value="create/paypal">PayPal</option>
