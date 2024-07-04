@@ -36,6 +36,7 @@ $db_name = $env_data['DB_NAME'] ?? '';
 $business_name = $env_data['BUSINESS_NAME'] ?? '';
 $lang_code = $env_data['LANG_CODE'] ?? '';
 $version = $env_data["APP_VERSION"] ?? '';
+$currency = $env_data['CURRENCY'] ?? '';
 
 $lang = $lang_code;
 
@@ -150,7 +151,7 @@ $conn->close();
                     <div class="col-sm-3">
                         <div class="card">
                             <div class="card-body">
-                                <h4 class="card-title fw-semibold">Bérleted lejáratáig hátralévő napok:</h4>
+                                <h4 class="card-title fw-semibold"><?php echo $translations["remainingdays"];?></h4>
                                 <h1><strong></strong></h1>
                             </div>
                         </div>
@@ -158,8 +159,8 @@ $conn->close();
                     <div class="col-sm-3">
                         <div class="card">
                             <div class="card-body">
-                                <h4 class="card-title fw-semibold">Profilod egyenlege:</h4>
-                                <h1><strong></strong></h1>
+                                <h4 class="card-title fw-semibold"><?php echo $translations["profilebalance"];?></h4>
+                                <h1><strong></strong><?php echo $currency;?></h1>
                             </div>
                         </div>
                     </div>
