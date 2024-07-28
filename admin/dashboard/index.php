@@ -125,6 +125,16 @@ curl_close($ch);
 $current_version = $version;
 
 $is_new_version_available = version_compare($latest_version, $current_version) > 0;
+// SUM DAILY USERS
+
+$sql = "SELECT COALESCE(SUM(number_of_people), 0) AS total_people FROM temp_dailyworkout";
+
+$result = $conn->query($sql);
+
+if ($result->num_rows > 0) {
+    $row = $result->fetch_assoc();
+}
+// SUM DAILY USERS !!!!END!!!!
 
 
 $conn->close();
@@ -158,6 +168,7 @@ foreach ($data as $item) {
         break;
     }
 }
+
 ?>
 
 
@@ -371,7 +382,7 @@ foreach ($data as $item) {
                         <div class="card">
                             <div class="card-body">
                                 <h5 class="card-title mb-0 fw-semibold"><?php echo $translations["dailyusers"]; ?></h5>
-                                <h1><strong><?php echo $userCount; ?></strong></h1>
+                                <h1><strong><?php echo $row["total_people"]; ?></strong></h1>
                             </div>
                         </div>
                     </div>
