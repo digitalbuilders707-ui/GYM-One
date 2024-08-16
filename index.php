@@ -122,6 +122,9 @@ $days = [$translations["Mon"], $translations["Tue"], $translations["Wed"], $tran
                     <li class="nav-item">
                         <a class="nav-link" href="prices/"><?php echo $translations["pricespage"]; ?></a>
                     </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="contact/"><?php echo $translations["contactpage"]; ?></a>
+                    </li>
                 </ul>
                 <ul class="navbar-nav ms-auto">
                     <li class="nav-item">
