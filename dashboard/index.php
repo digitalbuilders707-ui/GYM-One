@@ -116,6 +116,11 @@ $conn->close();
                             <i class="bi bi-speedometer"></i> <?php echo $translations["mainpage"]; ?>
                         </a>
                     </li>
+                    <li class="sidebar-item">
+                        <a class="sidebar-link" href="#">
+                            <i class="bi bi-speedometer"></i> <?php echo $translations["profilepage"]; ?>
+                        </a>
+                    </li>
                     <li class="sidebar-header">
                         Információk
                     </li>
