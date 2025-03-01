@@ -7,6 +7,7 @@ if (!isset($_SESSION['adminuser'])) {
 }
 
 $userid = $_SESSION['adminuser'];
+$logid= $_SESSION['adminuser'];
 
 function read_env_file($file_path)
 {
@@ -335,6 +336,13 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         $alerts_html .= '<div class="alert alert-success" role="alert">
                             ' . $translations["ticketadded"] . '
                         </div>';
+        $action = $translations['log_ticketbuy'] . ' ID: ' . $tickerbuyerid . ' - ' . $ticketname . ' - ' . $paymentMethod . ' - ' . $userid . '-' . $invoiceNumber . '.pdf';
+        $actioncolor = 'success';
+        $sql = "INSERT INTO logs (userid, action, actioncolor, time) VALUES (?, ?, ?, NOW())";
+
+        $stmt = $conn->prepare($sql);
+        $stmt->bind_param("iss", $logid, $action, $actioncolor);
+        $stmt->execute();
         header("Location: ../../../dashboard");
     } else {
         echo "Hiba történt: " . $stmt->error;
